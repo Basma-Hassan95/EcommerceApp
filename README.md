@@ -8,15 +8,15 @@ A full-stack e-commerce mobile application built with **React Native (Expo)** an
 
 | Home | Product Detail | Cart |
 |------|---------------|------|
-| ![Home](./assets/home.png) | ![Detail](./assets/detail.png) | ![Cart](./assets/cart.png) |
+| ![Home](./assets/home.jpeg) | ![Detail](./assets/detail.jpeg) | ![Cart](./assets/cart.jpeg) |
 
 | Wishlist | Register | Profile |
 |----------|----------|---------|
-| ![Wishlist](./assets/wishlist.png) | ![Register](./assets/register.png) | ![Profile](./assets/profile.png) |
+| ![Wishlist](./assets/wishlist.jpeg) | ![Register](./assets/register.jpeg) | ![Profile](./assets/profile.jpeg) |
 
 | Drawer | Shopping Bag | Delivery Address |
 |--------|-------------|-----------------|
-| ![Drawer](./assets/drawer.png) | ![ShoppingBag](./assets/shoppingbag.png) | ![Address](./assets/deliveryaddress.png) |
+| ![Drawer](./assets/drawer.jpeg) | ![ShoppingBag](./assets/shoppingbag.jpeg) | ![Address](./assets/deliveryaddress.jpeg) |
 
 ---
 

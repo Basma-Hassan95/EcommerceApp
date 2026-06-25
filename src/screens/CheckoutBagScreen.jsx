@@ -16,7 +16,7 @@ export default function CheckoutBagScreen({ navigation }) {
 
       <ScrollView className="p-4">
         {cartItems.map((item) => (
-          <View key={`${item.id}-${item.selectedSize}`} className="bg-white rounded-lg p-4 mb-3">
+          <View key={`${item._id || item.id}-${item.selectedSize}`}>
             <View className="flex-row">
               <Image source={{ uri: item.image }} className="w-20 h-20 rounded-lg mr-3" />
               <View className="flex-1">

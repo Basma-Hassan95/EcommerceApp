@@ -7,6 +7,8 @@ export default function CartScreen() {
   const navigation = useNavigation();
   const { cartItems, removeFromCart, updateQuantity, getTotalPrice } = useCart();
 
+  const getId = (item) => item._id || item.id;  // ✅ helper
+
   const renderCartItem = ({ item }) => (
     <View className="flex-row p-4 bg-white mb-2 rounded-lg mx-4">
       <Image source={{ uri: item.image }} className="w-20 h-20 rounded-lg" />
@@ -16,20 +18,20 @@ export default function CartScreen() {
         <Text className="text-purple-600 font-bold">${item.price}</Text>
         <View className="flex-row items-center mt-2">
           <TouchableOpacity
-            onPress={() => updateQuantity(item.id, item.selectedSize, item.quantity - 1)}
+            onPress={() => updateQuantity(getId(item), item.selectedSize, item.quantity - 1)}
             className="bg-gray-200 px-3 py-1 rounded"
           >
             <Text className="text-lg">-</Text>
           </TouchableOpacity>
           <Text className="mx-4 text-lg">{item.quantity}</Text>
           <TouchableOpacity
-            onPress={() => updateQuantity(item.id, item.selectedSize, item.quantity + 1)}
+            onPress={() => updateQuantity(getId(item), item.selectedSize, item.quantity + 1)}
             className="bg-gray-200 px-3 py-1 rounded"
           >
             <Text className="text-lg">+</Text>
           </TouchableOpacity>
           <TouchableOpacity
-            onPress={() => removeFromCart(item.id, item.selectedSize)}
+            onPress={() => removeFromCart(getId(item), item.selectedSize)}
             className="ml-auto"
           >
             <Feather name="trash-2" size={20} color="red" />
@@ -53,7 +55,7 @@ export default function CartScreen() {
       <FlatList
         data={cartItems}
         renderItem={renderCartItem}
-        keyExtractor={(item) => `${item.id}-${item.selectedSize}`}
+        keyExtractor={(item) => `${getId(item)}-${item.selectedSize}`}  // ✅ unique key
         contentContainerStyle={{ paddingTop: 16 }}
       />
       <View className="bg-white p-4 border-t border-gray-200">
@@ -62,7 +64,7 @@ export default function CartScreen() {
           <Text className="text-2xl font-bold text-purple-600">${getTotalPrice()}</Text>
         </View>
         <TouchableOpacity
-          onPress={() => navigation.navigate('CheckoutBag')}  // ✅ Step 1: Bag review
+          onPress={() => navigation.navigate('CheckoutBag')}
           className="bg-purple-600 py-4 rounded-full"
         >
           <Text className="text-white text-center font-bold text-lg">Checkout</Text>
